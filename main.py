@@ -7,7 +7,7 @@ pygame.init()
 # on récupère nos fonctions est variable depuis les autres fichiers du projet
 from state import SCREEN, BACKGROUND_COLOR, CLOCK
 from maze import maze_draw
-from player import player_draw, player_move, player_touch_wall, player_check_standing_case
+from player import player_draw, player_move, player_touch_wall, player_check_standing_case, player_respawn
 
 
 async def main():
@@ -38,6 +38,7 @@ async def main():
         player_move(direction)
         player_touch_wall()
         player_check_standing_case()
+        player_respawn(delta)
 
         # ligne pour désiner le joueur, uniquement pour le débug
         # player_draw()

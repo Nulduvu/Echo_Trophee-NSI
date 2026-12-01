@@ -7,10 +7,14 @@ SCREEN: pygame.Surface = pygame.display.set_mode(SCREEN_SIZE, pygame.FULLSCREEN 
 BACKGROUND_COLOR: pygame.Color = pygame.Color("#000000")
 CLOCK: pygame.time.Clock = pygame.time.Clock()
 
-level: dict = json.load(open("assets/level1.json", "r+"))
-maze: list[list[int]] = level["maze"]
+DEATH_DURATION: float = 1.0
 
-CASE_SIZE: int = 32
+level: dict = json.load(open("assets/level1.json", "r+"))
+level_name: str = level["name"]
+maze: list[list[int]] = level["maze"]
+spawn_point: list[int] = level["spawn_point"]
+end_point: list[int] = level["end_point"]
+case_size: int = level["case_size"]
 
 # nos constantes de nos différents types de case dans notre labyrinthine
 EMPTY_CASE: int = 0
