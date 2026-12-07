@@ -5,9 +5,10 @@ import pygame
 pygame.init()
 
 # on récupère nos fonctions est variable depuis les autres fichiers du projet
-from state import SCREEN, BACKGROUND_COLOR, CLOCK
+import state
 from maze import maze_draw
-from player import player_draw, player_move, player_touch_wall, player_check_standing_case
+from player import player_draw, player_move, player_touch_wall, player_check_standing_case, player_respawn
+import player
 
 
 async def main():
@@ -21,13 +22,13 @@ async def main():
                 if event.key == pygame.K_ESCAPE:
                     is_running = False
 
-        delta: float = CLOCK.tick(60) / 1000
+        delta: float = state.CLOCK.tick(60) / 1000
         print(delta)
-        print(CLOCK.get_fps())
+        print(state.CLOCK.get_fps())
 
         await asyncio.sleep(0)
 
-        SCREEN.fill(BACKGROUND_COLOR)
+        state.SCREEN.fill(state.BACKGROUND_COLOR)
 
         # pour désiner les murs, ca sert a rien ducoup...
         # maze_draw()
@@ -38,9 +39,14 @@ async def main():
         player_move(direction)
         player_touch_wall()
         player_check_standing_case()
+        player_respawn(delta)
+
+        text = pygame.font.Font("assets/fonts/PixelifySans-Regular.ttf", 40).render("nombre de mort : " + str(state.death_counter), True, pygame.Color("#FFFFFF"))
+        state.SCREEN.blit(text, (state.SCREEN.get_width() - text.get_width() - 10, state.SCREEN.get_height() - text.get_height()))
 
         # ligne pour désiner le joueur, uniquement pour le débug
         # player_draw()
+        # player.player_draw()
 
         pygame.display.flip()
 
