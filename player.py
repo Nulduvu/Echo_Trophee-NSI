@@ -64,7 +64,7 @@ def player_kill():
 
 def player_respawn(delta: float):
     global death_cooldown, can_move
-    death_message = json.load(open("assets/death_message.json"))
+    death_message = json.load(open("assets/langs/fr.json"))
 
     can_move = True
 
