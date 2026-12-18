@@ -19,6 +19,8 @@ HORLOGE: pygame.time.Clock = pygame.time.Clock()
 # -- LES CONSTANTES DU JOUEUR --
 # c'est le temps que prend le joueur à réapparaitre... oui le nom n'est pas clair, je sais ¯\(OuO)/¯
 TEMP_DE_REAPPARITION: float = 2.0
+MESSAGE_MORT_POLICE: pygame.Font = pygame.font.Font("assets/polices/PixelifySans-Regular.ttf", 90)
+COMPTEUR_MORT_TEXTE_POLICE: pygame.Font = pygame.font.Font("assets/polices/PixelifySans-Regular.ttf", 40)
 
 
 # -- LES CONSTANTES DU NIVEAU --
