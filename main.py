@@ -1,56 +1,62 @@
-# les deux bibliothèques qu'on a besoins, pygame pour tout et asyncio pour que ça marche sur une version web
-import asyncio
+# -- IMPORTER LES BIBLIOTHEQUE NECESSAIRE --
+import asyncio # Asyncio ne sert que pour faire fonctionner la bibliothèque Pygbag
 import pygame
 
+# Initialisé tous les modules de pygame, sinon ça crash
 pygame.init()
 
-# on récupère nos fonctions est variable depuis les autres fichiers du projet
-import state
-from maze import maze_draw
-from player import player_draw, player_move, player_touch_wall, player_check_standing_case, player_respawn
-import player
+# -- IMPORTER NOS FONCTIONS EST VARIABLES DE NOS AUTRES FICHIER --
+import constantes # Les constantes du projet
+import etats # Les variables globales au projet
+import labyrinthe # Les fonctions/variables relatives au labyrinthe
+import joueur # Les fonctions/variables relatives au joueur
+import gui # l'interface graphique du jeu
 
 
+# La boucle principale, on en fait une fonction asynchrone pour faire fonctionner la bibliothèque Pygbag
 async def main():
-    is_running: bool = True
+    jeu_en_cour: bool = True # Vérifie si le jeu doit continuer de tourner
 
-    while is_running:
+    while jeu_en_cour:
+        # On récupère tous les évènements de pygame, comme les touche appuyé ou les clique de souris
         for event in pygame.event.get():
+            # Si le joueur ferme la fenêtre du jeu
             if event.type == pygame.QUIT:
-                is_running = False
+                jeu_en_cour = False
+            # Si le joueur appuie sur une touche du clavier
             if event.type == pygame.KEYDOWN:
+                # Si le joueur appuie sur échap
                 if event.key == pygame.K_ESCAPE:
-                    is_running = False
+                    jeu_en_cour = False
 
-        delta: float = state.CLOCK.tick(60) / 1000
+        # Le temps en milliseconde entre chaque frame, sert à compter une durée par exemple
+        delta: float = constantes.HORLOGE.tick(60) / 1000
         print(delta)
-        print(state.CLOCK.get_fps())
+        print(constantes.HORLOGE.get_fps())
 
-        await asyncio.sleep(0)
+        await asyncio.sleep(0) # Ca ne fait rien, c'est juste pour la bibliothèque Pygbag
 
-        state.SCREEN.fill(state.BACKGROUND_COLOR)
+        # Début de la frame, on commence par remplir tout l'écran en noir
+        constantes.FENETRE.fill(constantes.COULEUR_FOND)
 
-        # pour désiner les murs, ca sert a rien ducoup...
-        # maze_draw()
+        # Pour désiner les murs et pièges, ca sert a rien ducoup... sauf pour le debug !
+        # labyrinthe.afficher()
 
-        key_state = pygame.key.get_just_pressed()
-        direction: tuple[int, int] = (key_state[pygame.K_RIGHT] - key_state[pygame.K_LEFT], key_state[pygame.K_DOWN] - key_state[pygame.K_UP])
+        # Récupérer toute les touche du clavier tout juste appuyé
+        etats_touche = pygame.key.get_just_pressed()
+        # Calculer la direction vers laquelle se déplace le joueur
+        direction: tuple[int, int] = (etats_touche[pygame.K_RIGHT] - etats_touche[pygame.K_LEFT], etats_touche[pygame.K_DOWN] - etats_touche[pygame.K_UP])
 
-        player_move(direction)
-        player_touch_wall()
-        player_check_standing_case()
-        player_respawn(delta)
+        joueur.deplacer(direction) # Déplacer le joueur dans la direction choisie
+        joueur.afficher() # Afficher les murs autour du joueur et le gui
+        joueur.verifier_la_case() # Activé les pièges qui nécessitent la presence du joueur
+        joueur.reapparaitre(delta) # Faire réapparaitre le joueur s'il est mort
 
-        text = pygame.font.Font("assets/fonts/PixelifySans-Regular.ttf", 40).render("nombre de mort : " + str(state.death_counter), True, pygame.Color("#FFFFFF"))
-        state.SCREEN.blit(text, (state.SCREEN.get_width() - text.get_width() - 10, state.SCREEN.get_height() - text.get_height()))
+        gui.afficher() # afficher l'interface graphique du jeu
 
-        # ligne pour désiner le joueur, uniquement pour le débug
-        # player_draw()
-        # player.player_draw()
+        pygame.display.flip() # Fin de la frame, on met a jour l'écran pour afficher tout ce qu'on a changé
 
-        pygame.display.flip()
+    pygame.quit() # Fermé Pygame une fois le jeu fermé
 
-    pygame.quit()
-
-# on lance la boucle principale avec asyncio pour que ça marche sur le web
-asyncio.run(main())
+# -- LANCEMENT DU JEU --
+asyncio.run(main()) # C'est encore pour faire fonctionner Pygbag
