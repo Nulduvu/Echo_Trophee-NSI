@@ -4,18 +4,16 @@ import json
 
 # -- LES VARIABLES DU NIVEAU --
 # Le niveau actuel, on le charge depuis un fichier .json. Il contient toutes les infos du niveau.
-level: dict = json.load(open("assets/levels/level_0.json", "r+"))
+niveau: dict = json.load(open("assets/niveaux/niveau_0.json", "r+"))
 # Le nom du niveau, pour l'afficher et donné un indice sur ce qui attend le joueur
-level_name: str = level["name"]
+niveau_nom: str = niveau["nom"]
 # Le labyrinthe en luit même, pas besoins d'expliquer plus, ce sont les murs et les pièges...
-maze: list[list[int]] = level["maze"]
+labyrinthe: list[list[int]] = niveau["labyrinthe"]
 # Le point d'apparition du niveau, la ou le joueur commence et réapparait après la mort
-spawn_point: list[int] = level["spawn_point"]
+point_apparition: list[int] = niveau["point_apparition"]
 # La fin du niveau, si le joueur l'atteint, on passe au niveau suivant.
-end_point: list[int] = level["end_point"]
-# la taille des cases pour le niveau, pour les niveaux plus grand pour éviter de sortir de l'écran
-case_size: int = level["case_size"]
+sortie: list[int] = niveau["sortie"]
 
 # -- LES VARIABLES DU JOUEUR --
 # Un compteur de mort pour compter les morts... ouais...
-death_counter: int = 0
+compteur_morts: int = 0
