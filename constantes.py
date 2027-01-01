@@ -26,7 +26,7 @@ COMPTEUR_MORT_TEXTE_POLICE: pygame.Font = pygame.font.Font("assets/polices/Pixel
 # -- LES CONSTANTES DU NIVEAU --
 # Ouais ce sont les constantes qui représentent chaque type de case.
 # Au lieu de faire case == 0 on utilise ça... j'ai vraiment besoin de dire chaque truc ?
-TAILLE_CASE: int = 98
+TAILLE_CASE: int = 96
 CASE_VIDE: int = 0 # Case vide, on peut marcher dessus.
 CASE_MUR: int = 1 # Un mur... on ne peut pas marcher dessus... logique, je pense.
 CASE_PIQUE: int = 2 # Des piques, ça fait mal quand on marche dessus
