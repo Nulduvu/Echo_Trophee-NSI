@@ -10,7 +10,7 @@ import constantes # Les constantes du projet
 import etats # Les variables globales au projet
 import labyrinthe # Les fonctions/variables relatives au labyrinthe
 import joueur # Les fonctions/variables relatives au joueur
-import gui # l'interface graphique du jeu
+import ui # l'interface graphique du jeu
 
 
 # La boucle principale, on en fait une fonction asynchrone pour faire fonctionner la bibliothèque Pygbag
@@ -53,7 +53,7 @@ async def main():
         joueur.verifier_la_case() # Activé les pièges qui nécessitent la presence du joueur
         joueur.reapparaitre(delta) # Faire réapparaitre le joueur s'il est mort
 
-        gui.afficher() # afficher l'interface graphique du jeu
+        ui.afficher() # afficher l'interface graphique du jeu
 
         pygame.display.flip() # Fin de la frame, on met a jour l'écran pour afficher tout ce qu'on a changé
 
