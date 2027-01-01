@@ -79,7 +79,10 @@ def reapparaitre(delta: float):
 
 # Sert à dessiner le joueur pour le debug
 def _afficher_avatar() -> None:
-    pygame.draw.rect(constantes.FENETRE, pygame.Color("#00FF00"), (position_joueur[0] * constantes.TAILLE_CASE, position_joueur[1] * constantes.TAILLE_CASE, constantes.TAILLE_CASE, constantes.TAILLE_CASE))
+    pygame.draw.rect(constantes.FENETRE, pygame.Color("#00FF00"),
+                     ((constantes.TAILLE_FENETRE.x / 2 - (constantes.TAILLE_CASE * 11) / 2) + position_joueur[0] * constantes.TAILLE_CASE,
+                           (constantes.TAILLE_FENETRE.y / 2 - (constantes.TAILLE_CASE * 11) / 2) + position_joueur[1] * constantes.TAILLE_CASE,
+                           constantes.TAILLE_CASE, constantes.TAILLE_CASE))
 
     return
 
@@ -87,16 +90,34 @@ def _afficher_avatar() -> None:
 def _afficher_murs_proche() -> None:
     if peut_bouger:
         if etats.labyrinthe[position_joueur[1] - 1][position_joueur[0]] == constantes.CASE_MUR:
-            pygame.draw.rect(constantes.FENETRE, pygame.Color("#FFFFFF"), (position_joueur[0] * constantes.TAILLE_CASE, position_joueur[1] * constantes.TAILLE_CASE - constantes.TAILLE_CASE / 4, constantes.TAILLE_CASE, constantes.TAILLE_CASE / 4))
+            pygame.draw.rect(constantes.FENETRE, pygame.Color("#FFFFFF"),
+                             ((constantes.TAILLE_FENETRE.x / 2 - (constantes.TAILLE_CASE * 11) / 2) + (position_joueur[0] * constantes.TAILLE_CASE) - etats.camera.x,
+                                   (constantes.TAILLE_FENETRE.y / 2 - (constantes.TAILLE_CASE * 11) / 2) + (position_joueur[1] * constantes.TAILLE_CASE - constantes.TAILLE_CASE / 4) - etats.camera.y,
+                                   constantes.TAILLE_CASE, constantes.TAILLE_CASE / 4))
 
         if etats.labyrinthe[position_joueur[1] + 1][position_joueur[0]] == constantes.CASE_MUR:
-            pygame.draw.rect(constantes.FENETRE, pygame.Color("#FFFFFF"), (position_joueur[0] * constantes.TAILLE_CASE, position_joueur[1] * constantes.TAILLE_CASE + constantes.TAILLE_CASE, constantes.TAILLE_CASE, constantes.TAILLE_CASE / 4))
+            pygame.draw.rect(constantes.FENETRE, pygame.Color("#FFFFFF"),
+                             ((constantes.TAILLE_FENETRE.x / 2 - (constantes.TAILLE_CASE * 11) / 2) + (position_joueur[0] * constantes.TAILLE_CASE) - etats.camera.x,
+                                   (constantes.TAILLE_FENETRE.y / 2 - (constantes.TAILLE_CASE * 11) / 2) + (position_joueur[1] * constantes.TAILLE_CASE + constantes.TAILLE_CASE) - etats.camera.y,
+                                   constantes.TAILLE_CASE, constantes.TAILLE_CASE / 4))
 
         if etats.labyrinthe[position_joueur[1]][position_joueur[0] - 1] == constantes.CASE_MUR:
-            pygame.draw.rect(constantes.FENETRE, pygame.Color("#FFFFFF"), (position_joueur[0] * constantes.TAILLE_CASE - constantes.TAILLE_CASE / 4, position_joueur[1] * constantes.TAILLE_CASE, constantes.TAILLE_CASE / 4, constantes.TAILLE_CASE))
+            pygame.draw.rect(constantes.FENETRE, pygame.Color("#FFFFFF"),
+                             ((constantes.TAILLE_FENETRE.x / 2 - (constantes.TAILLE_CASE * 11) / 2) + (position_joueur[0] * constantes.TAILLE_CASE - constantes.TAILLE_CASE / 4) - etats.camera.x,
+                                   (constantes.TAILLE_FENETRE.y / 2 - (constantes.TAILLE_CASE * 11) / 2) + (position_joueur[1] * constantes.TAILLE_CASE) - etats.camera.y,
+                                   constantes.TAILLE_CASE / 4, constantes.TAILLE_CASE))
 
         if etats.labyrinthe[position_joueur[1]][position_joueur[0] + 1] == constantes.CASE_MUR:
-            pygame.draw.rect(constantes.FENETRE, pygame.Color("#FFFFFF"), (position_joueur[0] * constantes.TAILLE_CASE + constantes.TAILLE_CASE, position_joueur[1] * constantes.TAILLE_CASE, constantes.TAILLE_CASE / 4, constantes.TAILLE_CASE))
+            pygame.draw.rect(constantes.FENETRE, pygame.Color("#FFFFFF"),
+                             ((constantes.TAILLE_FENETRE.x / 2 - (constantes.TAILLE_CASE * 11) / 2) + (position_joueur[0] * constantes.TAILLE_CASE + constantes.TAILLE_CASE) - etats.camera.x,
+                                   (constantes.TAILLE_FENETRE.y / 2 - (constantes.TAILLE_CASE * 11) / 2) + (position_joueur[1] * constantes.TAILLE_CASE) - etats.camera.y,
+                                   constantes.TAILLE_CASE / 4, constantes.TAILLE_CASE))
+
+    return
+
+def deplacer_camera() -> None:
+    etats.camera.x = (position_joueur[0] // 11) * (constantes.TAILLE_CASE * 11)
+    etats.camera.y = (position_joueur[1] // 11) * (constantes.TAILLE_CASE * 11)
 
     return
 

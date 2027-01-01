@@ -31,3 +31,6 @@ compteur_mort_texte: pygame.Surface = constantes.COMPTEUR_MORT_TEXTE_POLICE.rend
 # Destination ou le compteur de mort doit s'afficher, en bas à droite de l'écran
 compteur_mort_texte_dest: tuple[float, float] = (constantes.FENETRE.get_width() - compteur_mort_texte.get_width() - 10,
                                                  constantes.FENETRE.get_height() - compteur_mort_texte.get_height())
+
+# -- AUTRE VARIABLES --
+camera: pygame.Vector2 = pygame.Vector2(0, 0)

@@ -48,6 +48,7 @@ async def main():
         direction: tuple[int, int] = (etats_touche[pygame.K_RIGHT] - etats_touche[pygame.K_LEFT], etats_touche[pygame.K_DOWN] - etats_touche[pygame.K_UP])
 
         joueur.deplacer(direction) # Déplacer le joueur dans la direction choisie
+        joueur.deplacer_camera()
         joueur.afficher() # Afficher les murs autour du joueur et le gui
         joueur.verifier_la_case() # Activé les pièges qui nécessitent la presence du joueur
         joueur.reapparaitre(delta) # Faire réapparaitre le joueur s'il est mort
